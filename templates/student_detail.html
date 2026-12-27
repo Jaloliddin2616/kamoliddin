@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}{{ student.name }}{% endblock %}
+{% block breadcrumb %}Talaba ma’lumotlari{% endblock %}
+{% block content %}
+<div class="form-page-head"><a class="back-link" href="{{ url_for('index') }}">← Talabalar ro‘yxati</a><div class="eyebrow"><span class="eyebrow-line"></span> TALABA PROFILI</div><h1>Talaba ma’lumotlari</h1><p class="page-subtitle">Talabaning shaxsiy ma’lumotlari va fan bo‘yicha baholari.</p></div>
+<section class="panel detail-card">
+  <div class="detail-hero"><div class="detail-avatar">{{ student.name[:1]|upper }}</div><div><h2>{{ student.name }}</h2><span class="id-chip">{{ student.roll_number }}</span></div><span class="detail-mark {{ student.marks|grade_class }}">{{ '%.1f'|format(student.marks) }} / 100</span></div>
+  <div class="detail-grid">
+    <div class="detail-item"><small>F.I.Sh.</small><b>{{ student.name }}</b></div>
+    <div class="detail-item"><small>Talaba ID raqami</small><b>{{ student.roll_number }}</b></div>
+    <div class="detail-item"><small>Yoshi</small><b>{{ student.age }} yosh</b></div>
+    <div class="detail-item"><small>Yo‘nalish / Kurs</small><b>{{ student.course }}</b></div>
+    <div class="detail-item"><small>Fan</small><b>{{ student.subject }}</b></div>
+    <div class="detail-item"><small>Semestr</small><b>{{ student.semester }}-semestr</b></div>
+  </div>
+  <div class="form-divider"></div>
+  <div class="form-section-title"><span class="section-number">★</span><div><h2>Fan bo‘yicha baholar</h2><p>Oraliq, joriy va yakuniy nazorat natijalari</p></div></div>
+  <div class="grade-cards">
+    <article class="grade-card"><small>Oraliq nazorat</small><strong>{{ '%.2f'|format(student.oraliq) }}</strong><span>/ 30 ball</span></article>
+    <article class="grade-card"><small>Joriy nazorat</small><strong>{{ '%.2f'|format(student.joriy) }}</strong><span>/ 30 ball</span></article>
+    <article class="grade-card"><small>Yakuniy nazorat</small><strong>{{ '%.2f'|format(student.yakuniy) }}</strong><span>/ 40 ball</span></article>
+    <article class="grade-card grade-total"><small>Jami ball</small><strong>{{ '%.2f'|format(student.marks) }}</strong><span>/ 100 ball</span></article>
+  </div>
+  <div class="final-grade {{ student.marks|grade_class }}"><span>Yakuniy baho</span><b>{{ student.marks|grade_label }}</b></div>
+  <div class="detail-actions"><a class="button button-primary" href="{{ url_for('edit_student', student_id=student.id) }}">✎ Ma’lumotlarni tahrirlash</a><form method="post" action="{{ url_for('delete_student', student_id=student.id) }}" data-confirm="{{ student.name }} ma’lumotlarini o‘chirishni tasdiqlaysizmi?"><button class="button button-danger" type="submit">⌫ O‘chirish</button></form></div>
+</section>
+{% endblock %}

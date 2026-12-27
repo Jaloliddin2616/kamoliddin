@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block breadcrumb %}{{ page_title }}{% endblock %}
+{% block content %}
+<div class="form-page-head"><a class="back-link" href="{{ url_for('index') }}">← Ro‘yxatga qaytish</a><div class="eyebrow"><span class="eyebrow-line"></span> TALABA MA’LUMOTLARI</div><h1>{{ page_title }}</h1><p class="page-subtitle">Talaba ma’lumotlarini va fan bo‘yicha nazorat ballarini kiriting.</p></div>
+<form class="panel student-form" method="post" novalidate>
+  <div class="form-section-title"><span class="section-number">01</span><div><h2>Shaxsiy ma’lumotlar</h2><p>Talabaning asosiy ma’lumotlari</p></div></div>
+  <div class="form-grid">
+    <label class="field"><span>Talaba ID raqami <b>*</b></span><input name="roll_number" value="{{ student.roll_number or '' }}" placeholder="Masalan: 2026-001" maxlength="30" required><small>Har bir talaba uchun ID takrorlanmas bo‘lishi kerak.</small></label>
+    <label class="field"><span>F.I.Sh. <b>*</b></span><input name="name" value="{{ student.name or '' }}" placeholder="Ism va familiyasini kiriting" maxlength="100" required></label>
+    <label class="field"><span>Yoshi <b>*</b></span><input type="number" name="age" value="{{ student.age or '' }}" placeholder="Masalan: 20" min="1" max="100" required></label>
+    <label class="field"><span>Yo‘nalish / Kurs <b>*</b></span><input name="course" value="{{ student.course or '' }}" placeholder="Masalan: Axborot xavfsizligi" maxlength="100" required></label>
+  </div>
+  <div class="form-divider"></div>
+  <div class="form-section-title"><span class="section-number">02</span><div><h2>O‘qish ma’lumotlari</h2><p>Fan va semestr</p></div></div>
+  <div class="form-grid">
+    <label class="field"><span>Qaysi fan? <b>*</b></span><input name="subject" value="{{ student.subject or '' }}" placeholder="Masalan: Dasturlash asoslari" maxlength="100" required></label>
+    <label class="field"><span>Semestr <b>*</b></span><select name="semester" required><option value="">Semestrni tanlang</option>{% for n in range(1, 13) %}<option value="{{ n }}" {% if student.semester|string == n|string %}selected{% endif %}>{{ n }}-semestr</option>{% endfor %}</select></label>
+  </div>
+  <div class="form-divider"></div>
+  <div class="form-section-title"><span class="section-number">03</span><div><h2>Fan bo‘yicha baholash</h2><p>Jami 100 ball: oraliq 30 + joriy 30 + yakuniy 40</p></div></div>
+  <div class="form-grid score-grid">
+    <label class="field"><span>Oraliq nazorat <b>*</b></span><div class="input-suffix"><input type="number" name="oraliq" value="{{ student.oraliq if student.oraliq is not none else 0 }}" min="0" max="30" step="0.01" required><span>/ 30 ball</span></div><small>0 dan 30 ballgacha</small></label>
+    <label class="field"><span>Joriy nazorat <b>*</b></span><div class="input-suffix"><input type="number" name="joriy" value="{{ student.joriy if student.joriy is not none else 0 }}" min="0" max="30" step="0.01" required><span>/ 30 ball</span></div><small>0 dan 30 ballgacha</small></label>
+    <label class="field"><span>Yakuniy nazorat <b>*</b></span><div class="input-suffix"><input type="number" name="yakuniy" value="{{ student.yakuniy if student.yakuniy is not none else 0 }}" min="0" max="40" step="0.01" required><span>/ 40 ball</span></div><small>0 dan 40 ballgacha</small></label>
+  </div>
+  <div class="score-note"><b>Jami ball avtomatik hisoblanadi.</b> Baholash: 86–100 — A’lo (5), 71–85 — Yaxshi (4), 55–70 — Qoniqarli (3), 0–54 — Qoniqarsiz (2).</div>
+  <div class="form-actions"><a class="button button-light" href="{{ url_for('index') }}">Bekor qilish</a><button type="submit" class="button button-primary">{{ 'O‘zgarishlarni saqlash' if edit_id else 'Talabani saqlash' }} <span>→</span></button></div>
+</form>
+{% endblock %}
